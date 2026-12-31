@@ -185,3 +185,8 @@ This project is licensed under the MIT License — see the [`LICENSE`](LICENSE) 
 - Live App: [Smart Agriculture](https://smart-agriculture-pied.vercel.app)
 - Portfolio: [samnjorokibandi.me](https://samnjorokibandi.me)
 
+## 🙌 Contributors
+
+Special thanks to everyone who has contributed to this project:
+
+- **[@timothykinyi ](https://github.com/timothykinyi )** — Timothy Kinyi
