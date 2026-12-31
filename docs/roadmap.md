@@ -1,5 +1,4 @@
 # Product Roadmap
-# Smart Agriculture
 
 Owner: Samuel Njoroge  
 Role: Product Manager & Developer  
