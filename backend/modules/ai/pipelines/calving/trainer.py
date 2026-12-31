@@ -1,4 +1,3 @@
-# app/modules/ai/pipelines/calving/trainer.py
 import os
 import joblib
 import pandas as pd
@@ -9,7 +8,6 @@ class CalvingModelTrainer:
     def __init__(self, model_path: str = "modules/ai/artifacts/calving_model.pkl"):
         self.model_path = model_path
         self.processor = CalvingDataProcessor()
-        # Using a simple, robust regressor for tabular metrics
         self.model = RandomForestRegressor(n_estimators=100, random_state=42)
 
     def train_model(self, historical_livestock_list: list):
