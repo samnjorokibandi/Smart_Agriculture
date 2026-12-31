@@ -1,11 +1,9 @@
-// store/tabs.ts
 
 export type TabItem = {
     id: string;
     label: string;
   };
   
-  // 🔹 FARM TABS
   export const FARM_TABS: TabItem[] = [
     { id: 'register', label: 'Register Animal' },
     { id: 'milk', label: 'Milk Production' },

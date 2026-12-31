@@ -3,7 +3,7 @@ from datetime import datetime
 from decimal import Decimal
 from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException, status
-from .utils.gen_pay import PDFUtility
+# from .utils.gen_pay import PDFUtility
 from .repository import ReportRepository
 from .schema import FinancialReportResponse, FinancialReportItem
 
