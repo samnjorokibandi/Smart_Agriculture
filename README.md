@@ -1,77 +1,72 @@
 # 🌱SMART AGRICULTURE 
  
-For detailed system architecture refer to docs folder
+> For detailed system architecture and folder structure, refer to the [`docs/`](docs/) folder (see [`docs/structure.md`](docs/structure.md)).
 
 # Project Overview
 
- This is a modern monitoring system for Agriculture leveraging  modern web, AI, ML, and backend technologies to monitor, analyze and automate agriculture operations.
+ **Smart Agriculture** (Smart Farm) is a full-stack, cloud-native livestock management and agricultural monitoring platform built with FastAPI, Next.js, Docker, and PostgreSQL. 
 
-It is built using a full-stack, cloud-native approach with technologies like FastAPI, Next.js, Docker, Supabase, and more.
+It helps dairy farmers digitize animal health, reproduction, and farm record-keeping—enabling them to track breeding cycles, health events, treatments, and expenses through real-time dashboards to improve productivity and reduce preventable losses.
 
-Smart farm is a web-based livestock management system that helps dairy farmers digitize animal health, reproduction, and farm record-keeping.
-
-The platform enables farmers to track breeding cycles, health events, treatments, and expenses to improve productivity and reduce preventable losses.
+---
 
 
 # Feature
-- 🌱 Smart farm data collection and visualization
-- Real-time dashboards and analytics
--  Secure authentication and role-based access
-- CI/CD for automated testing and deployment
-- Scalable infrastructure using Docker and cloud platforms
+- **Smart Farm Data Collection & Visualization** – Track livestock health, breeding cycles, treatments, and farm expenses.
+- **Real-Time Dashboards & Analytics** – Monitor farm performance and operational metrics.
+- **Background Task Processing** – Asynchronous job handling via Celery and Redis.
+- **Secure Authentication & RBAC** – Role-based access control to protect farm records.
+- **Progressive Web App (PWA)** – Offline-ready capabilities powered by Service Workers.
+- **Automated CI/CD & Containerization** – Streamlined testing, quality checks, and deployment with GitHub Actions and Docker.
 
+---
  ## Tech Stack
 
- ### Backend
- - **python 3.11 and above**
- - **FastAPI** - High-performance API
- - **Uvicorn** - ASGI server
- - **Node.js** - backend components
- - **Alembic** - handling db migrations
- - **Gunicorn** - WSGI HTTP server for production
- - **SQLAlchemy** - ORM for database operations
- - **Pydantic** - Data validation and settings management
-- **Redis** - Caching and real-time data handling
+### Backend
+- **Python 3.11+** – Core backend language
+- **FastAPI** – High-performance asynchronous API framework
+- **Uvicorn & Gunicorn** – ASGI/WSGI servers for development and production
+- **SQLAlchemy** – ORM for database operations
+- **Alembic** – Database migrations
+- **Pydantic** – Data validation and settings management
+- **Celery & Redis** – Background task queue, caching, and real-time data handling
+- **Node.js** – Supporting backend components
 
- ###  Frontend
-- **Next.js 14**
-- **TypeScript**
+### Frontend
+- **Next.js 14** – React framework for the web application
+- **TypeScript** – Static typing for frontend code
 - **Tailwind CSS** – Utility-first CSS framework
-- **DaisyUI**
+- **DaisyUI** – Component library for Tailwind CSS
+- **Service Worker** – PWA support
 
-###  Infrastructure
-- **Docker** – Containerization
-- **NGINX** – Reverse proxy, load balancer and frontend static file serving
+### Infrastructure & Deployment
+- **Docker & Docker Compose** – Containerization and local orchestration
+- **NGINX** – Reverse proxy, load balancer, and static file serving
 - **GitHub Actions** – CI/CD automation
-- **Render** - backend hosting
-- **supabase** - postgre db
-- **Neon** - Postgre db
-- **vercel** - frontend hosting
-- **Firebase** - frontend hosting
-- **service worker** - for WPA
+- **PostgreSQL (Supabase / Neon)** – Managed relational databases
+- **Render** – Backend hosting
+- **Vercel / Firebase** – Frontend hosting
 
-
-### Development Tools & Quality
-- **Black** - Code formatting
-- **isort** - Import statement organization
-- **Ruff** - Extremely fast Python linter
-- **mypy** - Static type checking
-- **Bandit** - Security linter for Python
-- **pre-commit hooks** - Automated code quality checks
-- **pytest** - Testing framework
-- **Coverage.py** - Code coverage analysis
----
-
+### Development Tools & Code Quality
+- **uv** – Fast Python package and virtual environment manager
+- **pnpm** – Fast Node.js package manager
+- **Black** – Code formatting
+- **isort** – Import organization
+- **Ruff** – Fast Python linter
+- **mypy** – Static type checking
+- **Bandit** – Python security linter
+- **pre-commit** – Automated pre-commit quality checks
+- **pytest & Coverage.py** – Testing framework and code coverage analysis
 
 ---
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
-- Docker + Docker Compose
-- Git
-- Optional: Python (for local FastAPI dev), Node.js (for local frontend dev)
-- Ensure you configure .env file as most  services won't work without it
+- [Docker](https://www.docker.com/) & Docker Compose
+- [Git](https://git-scm.com/)
+- [Redis](https://redis.io/) (if running Celery manually without Docker)
+- *Optional (for manual local development):* Python 3.11+ (`uv`) and Node.js (`pnpm`)
 
 ### 🔧 Local Development Setup
 
@@ -125,16 +120,68 @@ celery -A worker.celery_app worker \
   -Q livestock_service,default
 ```
 
-# Backend Infrastructure
 
-## Backend System Architecture
-- for folder structure check out on docs/structure.md
+## 🏗️ Backend Infrastructure
+### System Architecture
+> For the complete folder layout and architectural breakdown, see docs/structure.md.
+
+### DevOps Ecosystem
+- Containerization: Docker builds reproducible environments for both development and production.
+
+- Reverse Proxy: NGINX handles routing, load balancing, and serving static assets.
+
+- CI/CD Pipeline: GitHub Actions automates testing, linting, and deployment workflows.
+
+- Database Migrations: Alembic manages schema versioning across PostgreSQL (Supabase / Neon) instances.
+
+### Security Features
+- Static Security Analysis: Bandit scans the Python codebase for common security vulnerabilities.
+
+- Access Control: Secure authentication and role-based access control (RBAC) across API endpoints.
+
+- Configuration Safety: Environment variables (.env) isolate sensitive credentials from version control.
+
+### ✅ Code Quality & Testing
+Run formatting, linting, type checks, security scans, and tests locally before pushing:
+
+Bash
 
 
-### DevOps ecosystem(backend)
+### Formatting & import sorting
+black .
+isort .
+
+### Linting, type checking, and security scanning
+ruff check .
+mypy .
+bandit -r .
+
+### Tests with coverage
+pytest --cov=.
 
 
 
-## Scurity features for backend
-Bandit - f or security linting
+## 🤝 Contributing
+
+Contributions are welcome! To contribute:
+
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/your-feature`).
+3. Run quality checks (`black`, `ruff`, `mypy`, `bandit`, `pytest`) before committing.
+4. Commit your changes (`git commit -m "Add your feature"`).
+5. Push to the branch (`git push origin feature/your-feature`) and open a Pull Request.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [`LICENSE`](LICENSE) file for details. 
+---
+
+## 👤 Author
+
+**Samuel Njoroge Kibandi**  
+- GitHub: [@samnjoro30](https://github.com/samnjorokibandi)
+- Live App: [Smart Agriculture](https://smart-agriculture-pied.vercel.app)
+- Portfolio: [samnjorokibandi.me](https://samnjorokibandi.me)
 
