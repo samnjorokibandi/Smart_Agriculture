@@ -8,8 +8,43 @@
 
 It helps dairy farmers digitize animal health, reproduction, and farm record-keeping—enabling them to track breeding cycles, health events, treatments, and expenses through real-time dashboards to improve productivity and reduce preventable losses.
 
+
+
 ---
 
+## 🔄 Architecture & Data Flow (Modular Monolith)
+
+Smart Agriculture uses a **Modular Monolith** architecture on the backend—keeping all domain logic inside a single deployable FastAPI service with strict internal module boundaries, paired with **Redis** and **Celery** for asynchronous background processing. This balances rapid deployment and simplicity with clear separation of concerns.
+
+```mermaid
+flowchart TB
+    User([Farmer / Browser]) -->|HTTPS| Nginx[NGINX Reverse Proxy]
+    Nginx --> Frontend[Next.js 16 PWA + Service Worker]
+    Nginx --> API
+
+    subgraph API [FastAPI Modular Monolith]
+        Router[API Gateway / Routers & RBAC]
+        Auth[Auth Module]
+        Livestock[Livestock & Health Module]
+        Finance[Expenses & Production Module]
+        Alerts[Notifications / Advisory Module]
+
+        Router --> Auth
+        Router --> Livestock
+        Router --> Finance
+        Router --> Alerts
+    end
+
+    API <--> DB[(PostgreSQL - Neon)]
+    API <--> Redis[(Redis Cache & Message Broker)]
+
+    Redis --> Celery[Celery Worker]
+    Celery -->|Queues: livestock_service, default| DB
+    Celery -.->|Triggers| Alerts
+
+```
+---
+---
 
 # Feature
 - **Smart Farm Data Collection & Visualization** – Track livestock health, breeding cycles, treatments, and farm expenses.
