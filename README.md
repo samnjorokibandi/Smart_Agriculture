@@ -216,7 +216,7 @@ This project is licensed under the MIT License — see the [`LICENSE`](LICENSE) 
 ## 👤 Author
 
 **Samuel Njoroge Kibandi**  
-- GitHub: [@samnjoro30](https://github.com/samnjorokibandi)
+- GitHub: [@samnjorokibandi](https://github.com/samnjorokibandi)
 - Live App: [Smart Agriculture](https://smart-agriculture-pied.vercel.app)
 - Portfolio: [samnjorokibandi.me](https://samnjorokibandi.me)
 
